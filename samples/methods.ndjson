@@ -1,0 +1,13 @@
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": 1}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": 1}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 1, "method": "session/new", "params": {"cwd": "/tmp/demo", "mcpServers": []}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 1, "result": {"sessionId": "sess_demo"}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 5, "method": "_vendor/ping", "params": {}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 5, "result": {}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 6, "method": "session/frobnicate", "params": {}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 6, "error": {"code": -32601, "message": "made-up error"}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 7, "method": "session/fork", "params": {"sessionId": "sess_demo"}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 7, "error": {"code": -32601, "message": "made-up error"}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 3, "method": "session/prompt", "params": {"sessionId": "sess_demo", "prompt": [{"type": "text", "text": "Say hello"}]}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 3, "error": {"code": -32601, "message": "made-up error"}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "method": "$/cancel_request", "params": {"requestId": 7}}}
