@@ -1,0 +1,8 @@
+samples/framing.ndjson:5 framing error: line is not valid JSON
+samples/framing.ndjson:6 framing error: jsonrpc is not "2.0"
+samples/framing.ndjson:7 orphan-response error: response id 99 matches no earlier request from the client
+samples/framing.ndjson:9 reserved-code warning: error code -32050 is in a reserved range but is not an ACP error code
+count framing 2
+count orphan-response 1
+count reserved-code 1
+summary: files=1 lines=9 errors=3 warnings=1 info=0

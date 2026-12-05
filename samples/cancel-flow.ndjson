@@ -1,0 +1,11 @@
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": 1}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": 1}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 1, "method": "session/new", "params": {"cwd": "/tmp/demo", "mcpServers": []}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 1, "result": {"sessionId": "sess_demo"}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 2, "method": "session/prompt", "params": {"sessionId": "sess_demo", "prompt": [{"type": "text", "text": "Say hello"}]}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": "sess_demo", "update": {"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": "Hi"}}}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 7, "method": "session/request_permission", "params": {"sessionId": "sess_demo", "toolCall": {"toolCallId": "call_1"}, "options": [{"optionId": "allow_once", "name": "Allow", "kind": "allow_once"}, {"optionId": "reject_once", "name": "Reject", "kind": "reject_once"}]}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "method": "session/cancel", "params": {"sessionId": "sess_demo"}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 7, "result": {"outcome": {"outcome": "selected", "optionId": "allow_once"}}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 2, "result": {"stopReason": "end_turn"}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "method": "session/update", "params": {"sessionId": "sess_demo", "update": {"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": "Hi"}}}}}

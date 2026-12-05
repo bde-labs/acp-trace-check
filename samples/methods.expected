@@ -1,0 +1,9 @@
+samples/methods.ndjson:5 custom-method info: "_vendor/ping" is a custom extension method
+samples/methods.ndjson:7 unknown-method error: "session/frobnicate" is not an ACP v1 method
+samples/methods.ndjson:9 unstable-method warning: "session/fork" is an unstable ACP method
+samples/methods.ndjson:11 wrong-direction error: "session/prompt" is sent by the client, not the agent
+count custom-method 1
+count unknown-method 1
+count unstable-method 1
+count wrong-direction 1
+summary: files=1 lines=13 errors=2 warnings=1 info=1

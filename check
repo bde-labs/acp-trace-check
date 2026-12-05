@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Offline project check: unit tests, then the CLI on every committed sample.
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 -B -m unittest discover -s tests -t . -q
+status=0
+for name in clean methods cancel-flow framing; do
+  set +e
+  got="$(python3 -B -m acp_trace_check "samples/$name.ndjson")"
+  code=$?
+  set -e
+  want="$(cat "samples/$name.expected")"
+  if [ "$name" = clean ]; then want_code=0; else want_code=1; fi
+  if [ "$got" != "$want" ] || [ "$code" -ne "$want_code" ]; then
+    echo "sample $name: output or exit code differs (exit $code, expected $want_code)" >&2
+    status=1
+  fi
+done
+if [ "$status" -eq 0 ]; then echo "check OK"; fi
+exit "$status"
