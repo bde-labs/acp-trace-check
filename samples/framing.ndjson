@@ -1,0 +1,9 @@
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {"protocolVersion": 1}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 0, "result": {"protocolVersion": 1}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 1, "method": "session/new", "params": {"cwd": "/tmp/demo", "mcpServers": []}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 1, "result": {"sessionId": "sess_demo"}}}
+this is not json
+{"from": "client", "message": {"jsonrpc": "1.0", "id": 2, "method": "session/prompt", "params": {"sessionId": "sess_demo", "prompt": [{"type": "text", "text": "Say hello"}]}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 99, "result": {}}}
+{"from": "client", "message": {"jsonrpc": "2.0", "id": 2, "method": "session/prompt", "params": {"sessionId": "sess_demo", "prompt": [{"type": "text", "text": "Say hello"}]}}}
+{"from": "agent", "message": {"jsonrpc": "2.0", "id": 2, "error": {"code": -32050, "message": "made-up error"}}}
