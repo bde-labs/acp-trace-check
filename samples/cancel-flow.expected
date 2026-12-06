@@ -1,0 +1,7 @@
+samples/cancel-flow.ndjson:9 cancel-permission error: permission request id 7 pending at session/cancel on line 8 was not answered with outcome "cancelled"
+samples/cancel-flow.ndjson:10 cancel-not-cancelled error: prompt cancelled on line 8 ended with stopReason "end_turn"; "cancelled" expected
+samples/cancel-flow.ndjson:11 late-update warning: session/update for "sess_demo" after the cancelled prompt ended on line 10
+count cancel-not-cancelled 1
+count cancel-permission 1
+count late-update 1
+summary: files=1 lines=11 errors=2 warnings=1 info=0
